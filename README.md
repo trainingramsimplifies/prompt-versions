@@ -1,34 +1,36 @@
-# Prompt Versions + Promptfoo
+# Prompt Versions + Promptfoo (all on GitHub, nothing to install)
 
-Prompts are files. Git keeps versions. Promptfoo tests them.
+Prompts are files. Git keeps versions. Promptfoo tests them. GitHub runs the tests.
 
 ```
 prompts/summarizer.md      current prompt
 prompts/summarizer-v1.md   old prompt (for comparison)
 promptfooconfig.yaml       3 test cases
-.github/workflows/         runs the tests on every pull request
+.github/workflows/         runs the tests on GitHub
 ```
 
-## Run it
+## Try it in your browser
 
-Needs Node 22.22+ (or 24+). Check with `node -v`.
+1. Click **Fork** (top right).
+2. Get a free key at https://aistudio.google.com/apikey.
+3. In your fork: **Settings > Secrets and variables > Actions > New repository secret**. Name: `GOOGLE_API_KEY`.
+4. Open the **Actions** tab and click **Enable workflows**.
+5. Open `prompts/summarizer.md`, click the pencil, change the prompt.
+6. Choose **Create a new branch and start a pull request**, then **Propose changes**.
+7. Open the pull request in your fork and watch the **Prompt tests** check run. Click **Details** to see the pass/fail table.
+
+Merge only if it passes. Click **History** on the file to see every version.
+
+To run the tests without changing anything: **Actions > Prompt tests > Run workflow**.
+
+v1 fails the "too little text" test. v2 passes it.
+
+## Optional: run on your computer
+
+Needs Node 22.22+ (or 24+).
 
 ```bash
 export GOOGLE_API_KEY=your-key
 npx promptfoo@latest eval
-npx promptfoo@latest view      # opens the results table
+npx promptfoo@latest view
 ```
-
-v1 fails the "too little text" test. v2 passes it.
-
-## Change a prompt (the workflow)
-
-```bash
-git checkout -b better-summary
-# edit prompts/summarizer.md
-git add . && git commit -m "v3: ..." && git push -u origin better-summary
-```
-
-Open a pull request. GitHub runs the tests. Merge only if they pass.
-
-One-time: add your key in GitHub under Settings > Secrets and variables > Actions > `GOOGLE_API_KEY`.
