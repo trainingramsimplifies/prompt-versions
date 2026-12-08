@@ -14,7 +14,7 @@ promptfooconfig.yaml       3 test cases
 Needs Node 22.22+ (or 24+). Check with `node -v`.
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
+export GOOGLE_API_KEY=your-key
 npx promptfoo@latest eval
 npx promptfoo@latest view      # opens the results table
 ```
@@ -31,4 +31,4 @@ git add . && git commit -m "v3: ..." && git push -u origin better-summary
 
 Open a pull request. GitHub runs the tests. Merge only if they pass.
 
-One-time: add your key in GitHub under Settings > Secrets and variables > Actions > `ANTHROPIC_API_KEY`.
+One-time: add your key in GitHub under Settings > Secrets and variables > Actions > `GOOGLE_API_KEY`.
