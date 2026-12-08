@@ -1,44 +1,19 @@
 # Prompt Versions
 
-One prompt = one `.md` file. Git keeps the versions.
+One prompt = one `.md` file. Every save to git = a new version.
 
-## Setup (once)
+## Save a version
 
 ```bash
-git init
 git add .
-git commit -m "First prompt"
-```
-
-Put it on GitHub as a public repo:
-
-```bash
-git branch -M main
-gh repo create prompt-versions --public --source=. --push
-```
-
-No `gh`? Create an empty public repo on github.com, then:
-
-```bash
-git remote add origin https://github.com/<you>/prompt-versions.git
-git push -u origin main
-```
-
-## Every change
-
-```bash
-git add summarizer.md
 git commit -m "v2: shorter output"
 git push
 ```
 
-## Versions
+## See old versions
 
 ```bash
-git log --oneline summarizer.md      # see history
-git diff HEAD~1 summarizer.md        # what changed
-git tag summarizer-v2                # name a version
-git checkout summarizer-v1 -- summarizer.md   # roll back
+git log --oneline summarizer.md
 ```
 
-Never put API keys or private data in a public repo.
+Or click **History** on the file in GitHub.
