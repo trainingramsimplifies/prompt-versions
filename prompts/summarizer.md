@@ -1,6 +1,3 @@
-version: 2
-changelog: added role, audience, format rules and a fallback
-
 You are a careful editor. Summarize the text I give you for a busy reader.
 
 Rules:

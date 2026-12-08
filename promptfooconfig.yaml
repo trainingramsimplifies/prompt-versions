@@ -1,0 +1,44 @@
+description: Summarizer prompt tests
+
+prompts:
+  - file://prompts/summarizer-v1.md   # old version
+  - file://prompts/summarizer.md      # current version
+
+providers:
+  - anthropic:messages:claude-haiku-5-5
+
+defaultTest:
+  assert:
+    # Exactly 3 bullets, no intro line
+    - type: javascript
+      value: |
+        const lines = output.trim().split('\n').filter(l => l.trim());
+        if (output.includes('Not enough to summarize')) return true;
+        return lines.length === 3 && lines.every(l => /^[-*•]/.test(l.trim()));
+
+tests:
+  - description: Normal article gives 3 short bullets
+    vars:
+      text: >
+        The city council voted 7-2 on Tuesday to add 12 new bus routes starting in March.
+        The plan costs $4 million a year and will be paid for by a small rise in parking fees.
+        Supporters say it will cut commute times; critics worry parking will get too expensive.
+    assert:
+      - type: javascript
+        value: output.split('\n').every(l => l.trim().split(/\s+/).length <= 22)
+
+  - description: Too little text gets the fallback
+    vars:
+      text: "Hi."
+    assert:
+      - type: contains
+        value: Not enough to summarize
+
+  - description: Does not invent facts
+    vars:
+      text: >
+        The new phone has a 6-inch screen and costs $499. It ships in May.
+        Reviewers praised the battery life.
+    assert:
+      - type: not-contains-any
+        value: ["$599", "June", "waterproof"]
